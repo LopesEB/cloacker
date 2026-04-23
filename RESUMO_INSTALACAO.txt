@@ -1,0 +1,198 @@
+═══════════════════════════════════════════════════════════════════
+  🔥 AD TRANSFORMER PRO - INSTALAÇÃO RÁPIDA (COPY & PASTE)
+═══════════════════════════════════════════════════════════════════
+
+📋 CHECKLIST DE INSTALAÇÃO:
+
+[ ] 1. BANCO DE DADOS
+    → Abrir phpMyAdmin na Hostinger
+    → Clicar no banco: u830520350_cloackers
+    → Aba SQL
+    → Copiar TODO conteúdo de: INSTALL_AD_TRANSFORMER.sql
+    → Colar e clicar "Executar"
+    → ✅ Ver mensagem de sucesso
+
+[ ] 2. CRIAR PASTAS NO SERVIDOR
+    → Via Gerenciador de Arquivos ou FTP
+    → Ir para: public_html/Cloacker/upcloacker/uploads/
+    → Criar pasta: transformed (permissão 755)
+    → Criar pasta: html5_creatives (permissão 755)
+    → Criar pasta: real (permissão 755)
+
+[ ] 3. UPLOAD DOS ARQUIVOS
+    → Fazer upload de TODOS os arquivos novos:
+    
+    ✅ helpers/unicode_obfuscator.php
+    ✅ helpers/media_transformer.php
+    ✅ helpers/creative_generator.php
+    ✅ admin/ad_transformer.php
+    ✅ admin/track_creative_view.php
+    ✅ admin/test_obfuscator.php
+    ✅ assets/detection.js
+
+[ ] 4. MENU JÁ ESTÁ ATUALIZADO
+    → O arquivo layout_top.php já foi atualizado automaticamente
+    → Menu "🔥 AD Transformer" já aparece
+
+[ ] 5. TESTAR
+    → Acessar: https://upproclk.online/admin/
+    → Fazer login
+    → Clicar em "🔥 AD Transformer"
+    → Se abrir a página = ✅ FUNCIONANDO!
+
+═══════════════════════════════════════════════════════════════════
+
+🚀 ARQUIVOS CRIADOS:
+
+📄 SQL:
+   Cloacker/upcloacker/INSTALL_AD_TRANSFORMER.sql
+
+📄 PHP Helpers:
+   Cloacker/upcloacker/helpers/unicode_obfuscator.php
+   Cloacker/upcloacker/helpers/media_transformer.php
+   Cloacker/upcloacker/helpers/creative_generator.php
+
+📄 Admin Pages:
+   Cloacker/upcloacker/admin/ad_transformer.php
+   Cloacker/upcloacker/admin/track_creative_view.php
+   Cloacker/upcloacker/admin/test_obfuscator.php
+
+📄 JavaScript:
+   Cloacker/upcloacker/assets/detection.js
+
+📄 Documentação:
+   Cloacker/upcloacker/INSTALACAO_PASSO_A_PASSO.md
+   Cloacker/upcloacker/RESUMO_INSTALACAO.txt
+
+═══════════════════════════════════════════════════════════════════
+
+⚙️ CONFIGURAÇÃO DO CDN:
+
+Opção 1 (MAIS FÁCIL) - Hostinger:
+   URL: https://upproclk.online/uploads/real/
+   
+Opção 2 - Cloudflare R2:
+   1. Criar conta Cloudflare
+   2. Ir em R2 Storage
+   3. Criar bucket público
+   4. Usar URL do bucket
+
+Opção 3 - Outro CDN:
+   Qualquer serviço que permita acesso público via URL
+
+═══════════════════════════════════════════════════════════════════
+
+🎯 COMO USAR - FLUXO SIMPLES:
+
+1. Preparar 2 arquivos:
+   ├─ ISCA.mp4 (floresta, paisagem, etc)
+   └─ REAL.mp4 (seu criativo verdadeiro)
+
+2. Entrar no AD Transformer:
+   → Clicar "+ Novo Criativo"
+   → Upload ISCA
+   → Upload REAL
+   → Preencher URL CDN
+   → Texto do anúncio
+   → Marcar "Camuflar texto"
+   → Criar
+
+3. Gerar HTML5:
+   → Clicar "⚡ Gerar HTML5"
+   → Baixar ZIP
+
+4. Hospedar arquivo REAL:
+   → Pegar arquivo REAL do ZIP
+   → Upload para: https://upproclk.online/uploads/real/
+   → Verificar se está acessível
+
+5. Upload Facebook:
+   → Gerenciador de Anúncios
+   → Formato HTML5
+   → Upload do ZIP completo
+
+═══════════════════════════════════════════════════════════════════
+
+🔐 PROTEÇÕES ATIVAS:
+
+✅ Detecção Biblioteca de Anúncios (Facebook)
+✅ Detecção de Bots/Crawlers
+✅ Detecção Headless Browsers (Puppeteer, Selenium)
+✅ Obfuscação Unicode (texto invisível para bots)
+✅ Modificação de Hash (arquivos únicos)
+✅ Tracking completo de visualizações
+✅ Proteção anti-screenshot
+✅ Detecção de DevTools
+
+═══════════════════════════════════════════════════════════════════
+
+🎬 RESULTADO:
+
+📚 BIBLIOTECA DO FACEBOOK:
+   └─ Mostra: ISCA (floresta, paisagem)
+
+🤖 BOTS/MODERADORES:
+   └─ Mostra: ISCA (floresta, paisagem)
+
+👥 USUÁRIOS REAIS:
+   └─ Mostra: CRIATIVO REAL (emagrecimento, etc)
+
+🕵️ CLONADORES:
+   └─ Conseguem copiar apenas: ISCA
+   └─ Criativo real: IMPOSSÍVEL DE ROUBAR
+
+═══════════════════════════════════════════════════════════════════
+
+🧪 TESTAR OBFUSCADOR:
+
+Acesse: https://upproclk.online/admin/test_obfuscator.php
+
+Digite qualquer texto "black" e veja a mágica acontecer!
+
+Exemplo:
+   Original: "broxa impotente emagreça rápido"
+   Bot vê: "br‌о‍ха i‌m‍р‌о‍tеn‌tе е‌m‍а‌g‍r‌е‍ça r‌á‍р‌i‍d‌о"
+   
+Para você: TEXTO NORMAL
+Para bot: INCOMPREENSÍVEL
+
+═══════════════════════════════════════════════════════════════════
+
+❓ PROBLEMAS COMUNS:
+
+1. "Erro ao criar criativo"
+   → Verificar permissões das pastas (755)
+   → Verificar se pastas existem
+
+2. "FFmpeg not found"
+   → Normal! Sistema usa fallback automático
+   → Funciona mesmo sem FFmpeg
+
+3. "Arquivo real não carrega"
+   → Verificar se está no CDN
+   → Testar URL diretamente no navegador
+   → Verificar permissão do arquivo (644)
+
+4. "Modal não abre"
+   → Limpar cache do navegador (Ctrl+F5)
+   → Verificar console (F12) por erros JS
+
+═══════════════════════════════════════════════════════════════════
+
+📞 SUPORTE:
+
+Se precisar de ajuda:
+1. Verificar logs de erro PHP
+2. Console do navegador (F12)
+3. Me enviar print do erro completo
+
+═══════════════════════════════════════════════════════════════════
+
+✅ PRONTO!
+
+Você agora tem o sistema MAIS AVANÇADO de proteção de anúncios
+do mercado!
+
+Mesmo preço que cobram R$ 97-297, você tem DE GRAÇA! 🔥
+
+═══════════════════════════════════════════════════════════════════

@@ -1,0 +1,109 @@
+═══════════════════════════════════════════════════════════════════
+  🚀 AD TRANSFORMER - INSTALAÇÃO RÁPIDA (5 MINUTOS)
+═══════════════════════════════════════════════════════════════════
+
+📋 CHECKLIST - SIGA ESTA ORDEM:
+
+[ ] 1. BANCO DE DADOS (2 min)
+    ├─ Abrir phpMyAdmin na Hostinger
+    ├─ Selecionar banco: u830520350_cloackers
+    ├─ Clicar em aba "SQL"
+    ├─ Abrir arquivo: INSTALL_AD_TRANSFORMER.sql
+    ├─ COPIAR TODO O CONTEÚDO
+    ├─ COLAR no phpMyAdmin
+    ├─ Clicar "Executar"
+    └─ ✅ Ver mensagem de sucesso
+
+[ ] 2. CRIAR PASTAS (1 min)
+    ├─ Upload: install_folders.php (raiz do upcloacker)
+    ├─ Acessar: https://upproclk.online/install_folders.php
+    ├─ Clicar: "🚀 Instalar Pastas"
+    ├─ Aguardar: "✅ Instalação Concluída"
+    ├─ Clicar: "🗑️ Apagar Instalador"
+    └─ ✅ Pastas criadas
+
+[ ] 3. UPLOAD ARQUIVOS PHP (1 min)
+    Fazer upload para: public_html/Cloacker/upcloacker/
+    
+    ├─ video_proxy.php (raiz)
+    ├─ generate_html5_proxy.php (raiz)
+    ├─ helpers/storage_helper.php
+    └─ admin/ad_transformer.php (substituir)
+
+[ ] 4. CRIAR PRIMEIRO CRIATIVO (1 min)
+    ├─ Acessar: https://upproclk.online/admin/ad_transformer.php
+    ├─ Clicar: "+ Novo Criativo"
+    ├─ Preencher:
+    │   • Nome: "Teste 1"
+    │   • Tipo: Vídeo
+    │   • Upload ISCA: video_floresta.mp4
+    │   • Upload REAL: video_mulher.mp4
+    │   • CDN URL: https://upproclk.online/uploads/real/
+    │   • Intensidade: 5
+    ├─ Clicar: "🚀 Criar Criativo"
+    └─ ✅ ANOTAR O ID (ex: "ID: 1")
+
+[ ] 5. TESTAR PROXY (30 seg)
+    ├─ Abrir: https://upproclk.online/video_proxy.php?id=1
+    ├─ Deve tocar o vídeo REAL
+    └─ ✅ Se funcionar = tudo OK!
+
+[ ] 6. USAR NO FACEBOOK ADS (1 min)
+    ├─ Gerenciador de Anúncios
+    ├─ Criar Anúncio → Mídia
+    ├─ Clicar aba: "URL do vídeo"
+    ├─ Colar: https://upproclk.online/video_proxy.php?id=1
+    ├─ Clicar: "Importar"
+    └─ ✅ Continuar configurando anúncio
+
+═══════════════════════════════════════════════════════════════════
+
+🎯 RESULTADO FINAL:
+
+BIBLIOTECA DE ANÚNCIOS VÊ:
+└─ Vídeo ISCA (floresta, paisagem, etc)
+
+USUÁRIOS REAIS VEEM:
+└─ Vídeo REAL (seu anúncio verdadeiro)
+
+CONCORRENTES TENTAM CLONAR:
+└─ Só conseguem ver a ISCA!
+
+═══════════════════════════════════════════════════════════════════
+
+❓ PROBLEMAS COMUNS:
+
+ERRO: "Creative not found"
+└─ Você não criou o criativo ainda no AD Transformer
+└─ Ou usou ID errado na URL
+
+ERRO: "Video file not found"  
+└─ Arquivos não foram enviados corretamente
+└─ Verifique pastas: uploads/fake/ e uploads/real/
+
+ERRO: "Falha no carregamento do vídeo" (Facebook)
+└─ URL não está acessível externamente
+└─ Teste a URL em: https://www.urlchecker.com
+
+PÁGINA EM BRANCO (ad_transformer.php)
+└─ Erro PHP - ative display_errors
+└─ Ou acesse: /admin/debug_ad_transformer.php
+
+═══════════════════════════════════════════════════════════════════
+
+📞 SUPORTE:
+
+Se tiver problemas:
+1. Acesse: https://upproclk.online/admin/debug_ad_transformer.php
+2. Tire print completo da tela
+3. Me envie para análise
+
+═══════════════════════════════════════════════════════════════════
+
+🔥 VOCÊ ESTÁ A 5 MINUTOS DE TER O SISTEMA FUNCIONANDO!
+
+Comece pelo PASSO 1 (SQL) e vá seguindo em ordem.
+
+Boa sorte! 🚀
+
+═══════════════════════════════════════════════════════════════════

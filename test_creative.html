@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Criativo Protegido</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #0f172a;
+            color: #fff;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .video-container {
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        video {
+            width: 100%;
+            height: auto;
+        }
+        .info {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .status {
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-weight: 600;
+        }
+        .real { background: #10b981; color: #fff; }
+        .fake { background: #ef4444; color: #fff; }
+        .code {
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 14px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 Teste de Criativo Protegido</h1>
+        
+        <div class="info">
+            <h3>Seu Tipo de Visualizador:</h3>
+            <div class="status" id="viewerStatus">Detectando...</div>
+            
+            <h3>Vídeo Sendo Exibido:</h3>
+            <div class="status" id="videoStatus">Carregando...</div>
+        </div>
+        
+        <div class="video-container">
+            <video id="testVideo" controls autoplay muted>
+                <source src="COLE_URL_DO_VIDEO_ISCA_AQUI.mp4" type="video/mp4" id="videoSource">
+            </video>
+        </div>
+        
+        <div class="info">
+            <h3>📝 Instruções:</h3>
+            <ol style="line-height: 1.8;">
+                <li>Cole a URL do vídeo ISCA no código HTML acima</li>
+                <li>Cole a URL do vídeo REAL no JavaScript abaixo</li>
+                <li>Faça upload desta página para: <code class="code">https://upproclk.online/test_creative.html</code></li>
+                <li>Teste abrindo no navegador normal (deve mostrar vídeo REAL)</li>
+                <li>Simule biblioteca abrindo DevTools e adicionando: <code class="code">?fb_library=1</code> na URL</li>
+            </ol>
+        </div>
+        
+        <div class="info">
+            <h3>🔧 Configuração:</h3>
+            <p>Edite as URLs no JavaScript abaixo:</p>
+            <div class="code">
+const FAKE_VIDEO = 'https://upproclk.online/uploads/fake/video_isca.mp4';
+const REAL_VIDEO = 'https://upproclk.online/uploads/real/video_real.mp4';
+            </div>
+        </div>
+    </div>
+    
+    <script src="/assets/detection.js"></script>
+    <script>
+        // ═══════════════════════════════════════════════════════════
+        // ⚙️ CONFIGURAÇÃO - EDITE AQUI
+        // ═══════════════════════════════════════════════════════════
+        
+        const FAKE_VIDEO = 'https://upproclk.online/uploads/fake/video_isca.mp4';
+        const REAL_VIDEO = 'https://upproclk.online/uploads/real/video_real.mp4';
+        
+        // ═══════════════════════════════════════════════════════════
+        // 🚀 LÓGICA (NÃO EDITAR)
+        // ═══════════════════════════════════════════════════════════
+        
+        // Detecta tipo de visualizador
+        const viewerType = AdDetector.detect();
+        
+        // Atualiza status na tela
+        const statusElement = document.getElementById('viewerStatus');
+        const videoStatusElement = document.getElementById('videoStatus');
+        
+        let statusText = '';
+        let statusClass = '';
+        
+        switch(viewerType) {
+            case 'library':
+                statusText = '📚 Biblioteca de Anúncios (Facebook)';
+                statusClass = 'fake';
+                break;
+            case 'bot':
+                statusText = '🤖 Bot/Crawler Detectado';
+                statusClass = 'fake';
+                break;
+            case 'headless':
+                statusText = '🕵️ Navegador Headless (Puppeteer/Selenium)';
+                statusClass = 'fake';
+                break;
+            case 'cloner':
+                statusText = '👨‍💻 DevTools Aberto (Possível Clonador)';
+                statusClass = 'fake';
+                break;
+            case 'real':
+                statusText = '✅ Usuário Real';
+                statusClass = 'real';
+                break;
+            default:
+                statusText = '❓ Desconhecido';
+                statusClass = 'fake';
+        }
+        
+        statusElement.textContent = statusText;
+        statusElement.className = 'status ' + statusClass;
+        
+        // Decide qual vídeo mostrar
+        const video = document.getElementById('testVideo');
+        const source = document.getElementById('videoSource');
+        
+        if (viewerType === 'real') {
+            // Usuário real - mostra vídeo REAL
+            videoStatusElement.textContent = '✅ Vídeo REAL (seu criativo verdadeiro)';
+            videoStatusElement.className = 'status real';
+            
+            setTimeout(() => {
+                source.src = REAL_VIDEO;
+                video.load();
+                video.play();
+            }, 500);
+            
+        } else {
+            // Biblioteca/Bot - mostra ISCA
+            videoStatusElement.textContent = '📚 Vídeo ISCA (genérico/seguro)';
+            videoStatusElement.className = 'status fake';
+            
+            source.src = FAKE_VIDEO;
+            video.load();
+        }
+        
+        // Log no console
+        console.log('═══════════════════════════════════════');
+        console.log('🔥 AD TRANSFORMER PRO - Teste');
+        console.log('═══════════════════════════════════════');
+        console.log('Tipo detectado:', viewerType);
+        console.log('Vídeo mostrado:', viewerType === 'real' ? REAL_VIDEO : FAKE_VIDEO);
+        console.log('Fingerprint:', AdDetector.generateFingerprint());
+        console.log('═══════════════════════════════════════');
+    </script>
+</body>
+</html>

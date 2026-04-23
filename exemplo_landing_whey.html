@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- METADADOS PARA FACEBOOK (O QUE A BIBLIOTECA VÊ) -->
+    <meta property="og:title" content="Receitas Fitness Deliciosas">
+    <meta property="og:description" content="Aprenda a fazer receitas incríveis com whey protein">
+    <meta property="og:image" content="https://upproclk.online/uploads/fake/receitas-thumb.jpg">
+    <meta property="og:video" content="https://upproclk.online/uploads/fake/receitas-video.mp4">
+    
+    <title>Receitas Fitness - Whey Protein</title>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: #fff;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .video-container {
+            position: relative;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 20px 0;
+            transition: transform 0.2s;
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+        .benefits {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+            font-size: 18px;
+        }
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+        .spinner {
+            border: 4px solid #334155;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- CONTEÚDO ISCA (Mostra enquanto detecta) -->
+        <div id="fake-content">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Carregando...</p>
+            </div>
+        </div>
+        
+        <!-- CONTEÚDO REAL (Mostra para usuários reais) -->
+        <div id="real-content" style="display:none;">
+            <div class="video-container">
+                <video id="promoVideo" controls autoplay muted playsinline>
+                    <!-- URL do vídeo REAL será inserida via JavaScript -->
+                </video>
+            </div>
+            
+            <h1>🔥 PROMOÇÃO RELÂMPAGO!</h1>
+            
+            <a href="https://checkout.seudominio.com" class="cta-button">
+                ⚡ COMPRAR COM 50% OFF AGORA
+            </a>
+            
+            <div class="benefits">
+                <h2 style="margin-bottom:20px;">✅ Você vai receber:</h2>
+                <div class="benefit-item">
+                    <span>✅</span>
+                    <span>2kg de Whey Protein Premium</span>
+                </div>
+                <div class="benefit-item">
+                    <span>✅</span>
+                    <span>Coqueteleira Grátis</span>
+                </div>
+                <div class="benefit-item">
+                    <span>✅</span>
+                    <span>Livro de Receitas (50 receitas)</span>
+                </div>
+                <div class="benefit-item">
+                    <span>✅</span>
+                    <span>Frete Grátis para todo Brasil</span>
+                </div>
+            </div>
+            
+            <a href="https://checkout.seudominio.com" class="cta-button">
+                🚀 APROVEITAR OFERTA AGORA
+            </a>
+            
+            <p style="text-align:center;color:#64748b;margin-top:20px;">
+                ⏰ Oferta válida apenas para os próximos 100 clientes!
+            </p>
+        </div>
+        
+    </div>
+    
+    <!-- SISTEMA DE DETECÇÃO -->
+    <script src="/assets/detection.js"></script>
+    <script>
+        // ═══════════════════════════════════════════════════════════
+        // ⚙️ CONFIGURAÇÃO
+        // ═══════════════════════════════════════════════════════════
+        
+        // URL do vídeo REAL (hospedado no seu CDN)
+        const REAL_VIDEO_URL = 'https://upproclk.online/uploads/real/whey-promo.mp4';
+        
+        // URL de fallback (se vídeo não carregar)
+        const FALLBACK_URL = 'https://checkout.seudominio.com';
+        
+        // ═══════════════════════════════════════════════════════════
+        // 🔍 DETECÇÃO E EXIBIÇÃO
+        // ═══════════════════════════════════════════════════════════
+        
+        // Detecta tipo de visualizador
+        const viewerType = AdDetector.detect();
+        
+        console.log('🔥 Viewer Type:', viewerType);
+        
+        // Decide o que mostrar
+        if (viewerType === 'real') {
+            // ✅ USUÁRIO REAL - Mostra promoção
+            showRealContent();
+        } else {
+            // ❌ BOT/BIBLIOTECA - Redireciona para página genérica
+            showFakeContent();
+        }
+        
+        function showRealContent() {
+            // Pequeno delay para parecer natural
+            setTimeout(() => {
+                // Esconde loading
+                document.getElementById('fake-content').style.display = 'none';
+                
+                // Mostra conteúdo real
+                document.getElementById('real-content').style.display = 'block';
+                
+                // Carrega vídeo
+                const video = document.getElementById('promoVideo');
+                const source = document.createElement('source');
+                source.src = REAL_VIDEO_URL;
+                source.type = 'video/mp4';
+                video.appendChild(source);
+                video.load();
+                
+                // Tenta dar play automático
+                video.play().catch(err => {
+                    console.log('Autoplay bloqueado, aguardando interação do usuário');
+                });
+                
+                // Log para tracking
+                AdDetector.logView('real', 0);
+                
+            }, 500); // Delay de 500ms
+        }
+        
+        function showFakeContent() {
+            // Para bots/biblioteca, redireciona para página genérica
+            setTimeout(() => {
+                // Redireciona para página de receitas genéricas
+                window.location.href = '/receitas-fitness.html';
+                
+                // Ou mostra conteúdo genérico aqui mesmo
+                document.getElementById('fake-content').innerHTML = `
+                    <h1>Receitas Fitness</h1>
+                    <p>Aprenda a fazer receitas deliciosas com whey protein!</p>
+                    <video controls autoplay muted playsinline style="width:100%;border-radius:12px;">
+                        <source src="/uploads/fake/receitas-video.mp4" type="video/mp4">
+                    </video>
+                `;
+                
+                // Log
+                AdDetector.logView('library', 0);
+                
+            }, 500);
+        }
+        
+        // Proteção anti-screenshot
+        document.addEventListener('keyup', function(e) {
+            if (e.key === 'PrintScreen') {
+                // Temporariamente esconde conteúdo sensível
+                const realContent = document.getElementById('real-content');
+                if (realContent && realContent.style.display !== 'none') {
+                    const backup = realContent.innerHTML;
+                    realContent.innerHTML = '<div class="loading"><p>Carregando...</p></div>';
+                    setTimeout(() => {
+                        realContent.innerHTML = backup;
+                    }, 500);
+                }
+            }
+        });
+        
+    </script>
+    
+    <!-- PIXEL DO FACEBOOK (OPCIONAL) -->
+    <script>
+        // Cole aqui o código do seu Pixel do Facebook
+        // Ele vai rastrear as conversões normalmente
+    </script>
+</body>
+</html>
